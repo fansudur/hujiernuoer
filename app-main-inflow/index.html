@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN" data-theme="dark">
 <head>
+  <base href="/app-main-inflow/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
     (()=>{let saved;try{saved=localStorage.getItem('hujiernuoer-atlas-theme');}catch{}
@@ -19,9 +20,19 @@
   <meta charset="utf-8">
   <title>呼吉尔诺尔 · 水文地貌纪事图谱</title>
   <link rel="icon" type="image/png" href="brand/favicon.png">
-  <link rel="stylesheet" href="atlas-ui.min.css?rev=ed1feb8b1b7a">
-  <link rel="modulepreload" data-atlas-release href="atlas-entry.min.js?rev=48307774fb68">
+  <link rel="stylesheet" href="atlas-ui-hjene-guide-a9e07b012670.css">
+  <link rel="modulepreload" data-atlas-release href="atlas-entry-hjene-guide-2c8c8ec5e963.js">
   <style>
+
+    #observatory.map-fullscreen #hud-top-left,
+    #observatory.map-fullscreen #hud-top-right,
+    #observatory.map-fullscreen #chart-deck,
+    #observatory.map-fullscreen #studio-drawer,
+    #observatory.map-fullscreen #btn-map-reset,
+    #observatory.walk-active #btn-map-reset,
+    #observatory.walk-active #btn-map-fullscreen { display:none !important; }
+    #observatory.map-fullscreen #map-stage { height:100% !important; }
+  
     #atlas-first-map{display:none}
     .atlas-phone-first-map #atlas-first-map{display:block;position:absolute;left:0;top:54.2%;
       transform:translateY(-50%);width:100%;height:auto;pointer-events:none}
@@ -145,6 +156,7 @@
 
     <!-- 4. Right-Edge Minimal Map Controls ONLY: Compass, Zoom (+/-), and Legend -->
     <div class="hud-rail" id="hud-rail" aria-label="地图指南针、缩放与图例">
+      <button type="button" class="rail-btn" id="atlas-rail-toggle" aria-expanded="true" aria-label="收起地图工具" title="收起地图工具">☷</button>
       <button type="button" class="rail-compass" id="btn-compass" title="地理正北指北针（三维旋转实时跟随；点击复位正北）" aria-label="复位地理正北">
         <svg class="compass-svg" id="compass-svg" viewBox="0 0 36 36">
           <circle cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
@@ -154,6 +166,10 @@
         </svg>
       </button>
 
+      <div class="rail-stack">
+        <button type="button" class="rail-btn" id="btn-map-reset" title="地图归位" aria-label="地图归位">⌖</button>
+        <button type="button" class="rail-btn" id="btn-map-fullscreen" aria-pressed="false" title="全屏看地图" aria-label="全屏看地图">⤢</button>
+      </div>
       <div class="rail-stack">
         <button type="button" class="rail-btn" id="btn-zoom-in" aria-label="放大" title="放大">+</button>
         <button type="button" class="rail-btn" id="btn-zoom-out" aria-label="缩小" title="缩小">−</button>
@@ -207,7 +223,10 @@
         <small class="card-note" id="walk-contour-status" aria-live="polite"></small>
       </div>
       <div class="walk-row">
-        <label>北京时间 <input class="deck-select" id="walk-date" type="date" value="2026-08-08"></label>
+        <div class="atlas-walk-date"><span>北京时间</span><input id="walk-date" type="hidden" value="2026-08-08">
+          <select id="walk-date-year" class="deck-select" aria-label="年"></select>
+          <select id="walk-date-month" class="deck-select" aria-label="月"></select>
+          <select id="walk-date-day" class="deck-select" aria-label="日"></select></div>
         <button type="button" class="deck-btn" data-walk-sun="morning" aria-pressed="false">08:00</button>
         <button type="button" class="deck-btn" data-walk-sun="noon" aria-pressed="true">12:00</button>
         <button type="button" class="deck-btn" data-walk-sun="evening" aria-pressed="false">18:00</button>
@@ -349,7 +368,7 @@
       <span class="tel-sep tel-sep-coord">·</span>
       <span id="cursor-readout">49.1380°N, 119.6880°E · GLO-30 —</span>
       <span class="tel-sep">·</span>
-      <span id="render-engine-badge" class="engine-tag">2D Canvas</span>
+      <span id="render-engine-badge" class="engine-tag">二维地图</span>
     </div>
 
     <!-- 6. Mobile Sheet Backdrop -->
@@ -491,7 +510,13 @@
           <img alt="Google Earth 原图下缘版权署名" style="max-width:100%;height:auto" loading="lazy">
         </details>
       </div>
-
+      <div class="tech-details" id="esri-online-controls">
+        <div class="pop-subhead">Esri</div>
+        <p class="bm-hint-note">与本机 Google Earth 历史影像并存。Esri 为在线参考，不代表指定日期。</p>
+        <button type="button" id="esri-online-load" class="deck-btn">使用 Esri 在线底图</button>
+        <button type="button" id="esri-online-clear" class="deck-btn" hidden>恢复原底图</button>
+        <small id="esri-online-status" class="bm-hint-note" role="status"></small>
+      </div>
       <div class="pop-subhead" id="basemap-chronology-title">卫星影像时间线</div>
       <small class="bm-hint-note">Landsat、Sentinel-2、Google Earth 历史影像按年份同列；从早到晚。</small>
       <div id="basemap-chronology" class="bm-chronology" role="region" aria-labelledby="basemap-chronology-title" tabindex="0"></div>
@@ -687,6 +712,6 @@
       preview.src=document.getElementById('atlas-preview-resource').href;
     }
   </script>
-  <script type="module" src="atlas-entry.min.js?rev=48307774fb68"></script>
+  <script type="module" src="atlas-entry-hjene-guide-2c8c8ec5e963.js"></script>
 </body>
 </html>
